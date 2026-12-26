@@ -24,9 +24,19 @@ cd ../your-project && npm install ../u219-mcp-git-readonly
 
 Imports keep the package name: `import { ... } from "@trysac/mcp-git-readonly"`.
 
-Requires Node.js 20+ and an ESM-capable runtime.
+Requires Node.js 22+ and an ESM-capable runtime.
 
 ## Usage
+
+### As an MCP server
+
+After building the clone, point your MCP client at the executable:
+
+```json
+{ "command": "node", "args": ["/path/to/u219-mcp-git-readonly/dist/bin.js", "--repo", "/absolute/path/to/repo"] }
+```
+
+Installed as a dependency, it is also `npx mcp-git-readonly --repo <path>`.
 
 ### As a library
 
@@ -40,7 +50,7 @@ await server.connect(new StdioServerTransport());
 
 ### As a library helper
 
-`run(argv, io)` starts a stdio MCP server when `argv` is exactly `['--repo', '<path>']`. Invalid arguments write `usage: mcp-git-readonly --repo <path>` to stderr and return `2`. The supplied source does not include a bundled executable; call it from a script you control:
+`run(argv, io)` starts a stdio MCP server when `argv` is exactly `['--repo', '<path>']`. Invalid arguments write `usage: mcp-git-readonly --repo <path>` to stderr and return `2`. The `mcp-git-readonly` executable calls it.
 
 ```ts
 import { run } from '@trysac/mcp-git-readonly';

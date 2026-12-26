@@ -21,6 +21,9 @@
       "import": "./dist/index.js"
     }
   },
+  "bin": {
+    "mcp-git-readonly": "dist/bin.js"
+  },
   "files": [
     "dist"
   ],
